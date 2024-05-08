@@ -12,12 +12,13 @@ fn async_call() {
 
   module_builder!(
     driver(/*external interf*/adder)(/*in-ports*/) {
-      cnt     = array(int<32>, 1);
-      new_cnt = cnt[0].add(1);
-      cnt[0]  = new_cnt;
-      cond    = cnt[0].ilt(100);
+      cnt    = array(int<32>, 1);
+      v      = cnt[0];
+      new_v  = v.add(1);
+      cond   = v.ilt(100);
+      cnt[0] = new_v;
       when cond {
-        async_call adder { a: cnt[0], b: cnt[0] };
+        async_call adder { a: v, b: v };
       }
     }
   );
