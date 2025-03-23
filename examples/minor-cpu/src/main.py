@@ -125,8 +125,7 @@ class Execution(Module):
 
         is_ebreak = signals.rs1_valid & signals.imm_valid & \
                     ((signals.imm == Bits(32)(1)) | (signals.imm == Bits(32)(0))) & \
-                    (signals.alu == Bits(16)(0))
-        
+                    (signals.alu == Bits(16)(1<<RV32I_ALU.ALU_NONE))        
 
 
         with Condition(is_ebreak):
@@ -190,6 +189,7 @@ class Execution(Module):
         results[RV32I_ALU.ALU_SLL] = a << alu_b[0:4]
         results[RV32I_ALU.ALU_SRA] = sra_signed_result 
         results[RV32I_ALU.ALU_SRA_U] = a >> alu_b[0:4]
+        results[RV32I_ALU.ALU_NONE] = Bits(32)(0)
 
         # TODO: Fix this bullshit.
         alu = signals.alu
@@ -595,7 +595,7 @@ if __name__ == '__main__':
         run_cpu(sys, simulator_path, verilog_path , wl)
     print("minor-CPU workloads ran successfully!")
 
-    #================================================================================================
+    # ========================================================================================
     # The same logic should be able to apply to the tests below, while the offsets&data_offsets should be changed accordingly.
     # Define test cases
     test_cases = [
